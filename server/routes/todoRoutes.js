@@ -10,4 +10,9 @@ router.route('/')
     .post(todoController.createTask)
     .get(todoController.getAllTasks)
 
+
+router.route('/:id')
+    .delete(todoController.deleteTask)
+    .patch(todoController.editTask)
+
 module.exports = router
