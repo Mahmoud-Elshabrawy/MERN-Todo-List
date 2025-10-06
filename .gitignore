@@ -1,4 +1,4 @@
-# Ignore node_modules in both client and server
+# Node modules
 client/node_modules
 server/node_modules
 
@@ -13,6 +13,7 @@ lerna-debug.log*
 # Build outputs
 dist
 dist-ssr
+.vite
 *.local
 
 # Editor directories and files
@@ -25,3 +26,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables
+client/.env
+server/.env
