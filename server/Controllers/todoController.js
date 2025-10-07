@@ -1,9 +1,18 @@
+const  mongoose  = require('mongoose')
 const Todo = require('../Models/todoModel')
 const AppError = require('../utils/appError')
+const catchAsync = require('../utils/catchAsync')
+
+exports.checkId = (req, res, next) => {
+
+    if(! mongoose.Types.ObjectId.isValid(req.params.id)) {
+        return next(new AppError(`Invalid ID: ${id}`, 400));
+    }
+    return next()
+}
 
 
-
-exports.getAllTasks = async(req, res, next) => {
+exports.getAllTasks = catchAsync (async(req, res, next) => {
     const tasks = await Todo.find()
     res.status(200).json({
         status: 'success',
@@ -12,8 +21,10 @@ exports.getAllTasks = async(req, res, next) => {
             todos: tasks
         }
     })
-}
-exports.createTask = async(req, res, next) => {
+})
+
+
+exports.createTask = catchAsync (async(req, res, next) => {
     const newTask = await Todo.create(req.body)
 
     res.status(201).json({
@@ -22,10 +33,11 @@ exports.createTask = async(req, res, next) => {
             todo: newTask
         }
     })
-}
+})
 
 
-exports.editTask = async(req, res, next) => {
+exports.editTask = catchAsync (async(req, res, next) => {
+
     const task = await Todo.findByIdAndUpdate(req.params.id, req.body, {
         new: true,
         runValidators: true
@@ -41,9 +53,12 @@ exports.editTask = async(req, res, next) => {
             todo: task
         }
     })
-}
+})
 
-exports.deleteTask = async(req, res, next) => {
+
+exports.deleteTask = catchAsync (async(req, res, next) => {
+
+
     const task = await Todo.findByIdAndDelete(req.params.id)
     if(!task) {
         return next(new AppError('No Task found with this id', 404))
@@ -54,4 +69,4 @@ exports.deleteTask = async(req, res, next) => {
             todo: null
         }
     })
-}
+})

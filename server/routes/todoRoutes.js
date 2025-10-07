@@ -12,7 +12,7 @@ router.route('/')
 
 
 router.route('/:id')
-    .delete(todoController.deleteTask)
-    .patch(todoController.editTask)
+    .delete(todoController.checkId, todoController.deleteTask)
+    .patch(todoController.checkId ,todoController.editTask)
 
 module.exports = router
