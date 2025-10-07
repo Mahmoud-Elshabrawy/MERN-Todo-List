@@ -1,5 +1,5 @@
 const Todo = require('../Models/todoModel')
-
+const AppError = require('../utils/appError')
 
 
 
@@ -30,9 +30,9 @@ exports.editTask = async(req, res, next) => {
         new: true,
         runValidators: true
     })
-    
+
     if(!task) {
-        return next('No Task found with this id', 404)
+        return next(new AppError('No Task found with this id', 404))
     }
 
     res.status(200).json({
@@ -46,7 +46,7 @@ exports.editTask = async(req, res, next) => {
 exports.deleteTask = async(req, res, next) => {
     const task = await Todo.findByIdAndDelete(req.params.id)
     if(!task) {
-        return next('No Task found with this id', 404)
+        return next(new AppError('No Task found with this id', 404))
     }
     res.status(204).json({
         status: 'success',
