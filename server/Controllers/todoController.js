@@ -17,9 +17,8 @@ exports.getAllTasks = catchAsync (async(req, res, next) => {
     res.status(200).json({
         status: 'success',
         results: tasks.length,
-        data: {
-            todos: tasks
-        }
+        todos: tasks
+        
     })
 })
 
@@ -29,9 +28,7 @@ exports.createTask = catchAsync (async(req, res, next) => {
 
     res.status(201).json({
         status: 'success',
-        data: {
-            todo: newTask
-        }
+        todo: newTask
     })
 })
 
@@ -49,9 +46,7 @@ exports.editTask = catchAsync (async(req, res, next) => {
 
     res.status(200).json({
         status: 'success',
-        data: {
-            todo: task
-        }
+        todo: task
     })
 })
 
@@ -65,8 +60,7 @@ exports.deleteTask = catchAsync (async(req, res, next) => {
     }
     res.status(204).json({
         status: 'success',
-        data: {
-            todo: null
-        }
+        todo: null
+        
     })
 })
